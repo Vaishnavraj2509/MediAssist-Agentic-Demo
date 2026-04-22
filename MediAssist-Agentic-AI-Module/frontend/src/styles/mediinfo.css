@@ -1,0 +1,397 @@
+@import url("https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500;600&display=swap");
+
+.medi-info-page {
+  min-height: 100vh;
+  padding: 72px 20px 56px;
+  background:
+    radial-gradient(circle at top left, rgba(191, 219, 254, 0.6), transparent 28%),
+    linear-gradient(180deg, #f4f8fc 0%, #edf3f8 100%);
+  position: relative;
+  overflow-x: hidden;
+}
+
+.medi-info-page > .theme-toggle {
+  position: fixed;
+  top: max(16px, env(safe-area-inset-top));
+  right: max(16px, env(safe-area-inset-right));
+  left: auto;
+  width: 44px;
+  height: 44px;
+  border-radius: 8px;
+  border: none;
+  background: rgba(255, 255, 255, 0.9);
+  color: #1d4ed8;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 10px 18px rgba(15, 42, 92, 0.15);
+  cursor: pointer;
+  margin: 0;
+  z-index: 50;
+  transition: all 0.3s ease;
+}
+
+.medi-info-page > .theme-toggle:hover {
+  transform: rotate(15deg) scale(1.05);
+}
+
+.medi-info-page > .theme-toggle svg {
+  width: 20px;
+  height: 20px;
+}
+
+.medi-info-card {
+  width: min(920px, 96vw);
+  padding: 32px;
+  border-radius: 10px;
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  box-shadow: 0 28px 56px rgba(15, 23, 42, 0.08);
+}
+
+.medi-info-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.medi-info-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 34px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #dbeafe, #eff6ff);
+  color: #1d4ed8;
+  border: 1px solid rgba(59, 130, 246, 0.2);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.medi-title {
+  margin: 0;
+  font-family: "Playfair Display", serif;
+  font-size: clamp(2rem, 4vw, 2.5rem);
+  color: var(--text-dark);
+}
+
+.medi-subtitle {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 15px;
+  max-width: 620px;
+  line-height: 1.7;
+}
+
+.medi-info-overview {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 26px;
+}
+
+.medi-overview-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 18px 20px;
+  border-radius: 10px;
+  background: linear-gradient(180deg, rgba(248, 250, 252, 0.95), rgba(241, 245, 249, 0.95));
+  border: 1px solid rgba(148, 163, 184, 0.16);
+}
+
+.medi-overview-card strong {
+  display: block;
+  color: #0f172a;
+  font-size: 15px;
+  margin-bottom: 4px;
+}
+
+.medi-overview-card p {
+  margin: 0;
+  color: #64748b;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.medi-overview-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 8px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, #dbeafe, #bfdbfe);
+  color: #1d4ed8;
+}
+
+.medi-overview-icon svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.medi-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.medi-form-section {
+  margin-top: 4px;
+}
+
+.medi-section-heading {
+  padding-top: 8px;
+  border-top: 1px solid rgba(203, 213, 225, 0.9);
+}
+
+.medi-section-heading h3 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.medi-section-heading p {
+  margin: 6px 0 0;
+  color: #64748b;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.medi-field {
+  display: flex;
+  flex-direction: column;
+  padding: 18px;
+  border-radius: 10px;
+  background: rgba(248, 250, 252, 0.88);
+  border: 1px solid rgba(226, 232, 240, 0.95);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+
+.medi-field label {
+  margin: 0 0 10px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: #0f172a;
+}
+
+.medi-field input,
+.medi-field select,
+.medi-field textarea {
+  width: 100%;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  padding: 13px 15px;
+  font-size: 14px;
+  font-family: "Poppins", sans-serif;
+  background: #ffffff;
+  color: #0f172a;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.medi-field select {
+  color-scheme: light;
+}
+
+html[data-theme="dark"] .medi-field input,
+html[data-theme="dark"] .medi-field select,
+html[data-theme="dark"] .medi-field textarea {
+  border-color: #2b3a5f;
+  background: rgba(255, 255, 255, 0.04);
+  color: #dfe8f8;
+}
+
+html[data-theme="dark"] .medi-field select {
+  color-scheme: dark;
+  background-color: #202b47;
+  color: #eef4ff;
+}
+
+html[data-theme="dark"] .medi-field select option {
+  background-color: #202b47;
+  color: #eef4ff;
+}
+
+html[data-theme="light"] .medi-field select option,
+.medi-field select option {
+  background-color: #ffffff;
+  color: #1b2438;
+}
+
+.medi-field input:focus,
+.medi-field select:focus,
+.medi-field textarea:focus {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.16);
+}
+
+.medi-field input.is-invalid,
+.medi-field select.is-invalid,
+.medi-field textarea.is-invalid {
+  border-color: #ef4444;
+  box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.12);
+}
+
+.medi-field textarea {
+  resize: vertical;
+  min-height: 112px;
+}
+
+.full-width {
+  grid-column: 1 / -1;
+}
+
+.medi-help-text {
+  margin-top: 9px;
+  color: #64748b;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.field-error {
+  margin-top: 6px;
+  color: #ef4444;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.form-error {
+  margin-bottom: 18px;
+  padding: 14px 16px;
+  border-radius: 10px;
+  border: 1px solid rgba(248, 113, 113, 0.35);
+  background: linear-gradient(180deg, #fef2f2, #fff5f5);
+  color: #b91c1c;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.medi-info-page .btn.primary {
+  border-radius: 8px;
+}
+
+html[data-theme="dark"] .medi-info-page {
+  background:
+    radial-gradient(circle at top left, rgba(30, 64, 175, 0.16), transparent 30%),
+    linear-gradient(180deg, #0b1220 0%, #111b2f 100%);
+}
+
+html[data-theme="dark"] .medi-info-page > .theme-toggle {
+  background: rgba(21, 33, 56, 0.9);
+  color: #93c5fd;
+}
+
+html[data-theme="dark"] .medi-info-card {
+  background: rgba(15, 23, 42, 0.92);
+  border-color: rgba(96, 165, 250, 0.15);
+  box-shadow: 0 28px 56px rgba(2, 6, 23, 0.42);
+}
+
+@media (max-width: 760px) {
+  .medi-info-page {
+    padding: 68px 14px 88px;
+  }
+
+  .medi-info-card {
+    width: 100%;
+    max-width: 100%;
+    padding: 24px 18px;
+    border-radius: 10px;
+  }
+
+  .medi-info-overview,
+  .medi-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .medi-info-page > .theme-toggle {
+    top: max(12px, env(safe-area-inset-top));
+    right: max(12px, env(safe-area-inset-right));
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
+  }
+}
+
+html[data-theme="dark"] .medi-info-badge {
+  background: rgba(30, 64, 175, 0.18);
+  color: #bfdbfe;
+  border-color: rgba(96, 165, 250, 0.25);
+}
+
+html[data-theme="dark"] .medi-overview-card {
+  background: rgba(15, 23, 42, 0.82);
+  border-color: rgba(148, 163, 184, 0.14);
+}
+
+html[data-theme="dark"] .medi-overview-card strong,
+html[data-theme="dark"] .medi-section-heading h3,
+html[data-theme="dark"] .medi-field label {
+  color: #e2e8f0;
+}
+
+html[data-theme="dark"] .medi-overview-card p,
+html[data-theme="dark"] .medi-section-heading p,
+html[data-theme="dark"] .medi-help-text {
+  color: #94a3b8;
+}
+
+html[data-theme="dark"] .medi-overview-icon {
+  background: rgba(30, 64, 175, 0.18);
+  color: #93c5fd;
+}
+
+html[data-theme="dark"] .medi-field {
+  background: rgba(15, 23, 42, 0.6);
+  border-color: rgba(148, 163, 184, 0.12);
+}
+
+html[data-theme="dark"] .medi-section-heading {
+  border-top-color: rgba(71, 85, 105, 0.75);
+}
+
+html[data-theme="dark"] .form-error {
+  background: rgba(127, 29, 29, 0.2);
+  border-color: rgba(248, 113, 113, 0.25);
+  color: #fecaca;
+}
+
+@media (max-width: 760px) {
+  .medi-info-card {
+    padding: 24px 18px;
+    border-radius: 10px;
+  }
+
+  .medi-info-overview {
+    grid-template-columns: 1fr;
+  }
+
+  .medi-form-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .medi-field {
+    padding: 16px;
+  }
+
+  .medi-title {
+    font-size: 1.9rem;
+  }
+
+  .medi-subtitle {
+    font-size: 14px;
+  }
+}

@@ -1,0 +1,852 @@
+@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Sora:wght@300;400;500;600;700;800&display=swap");
+
+:root {
+  --register-heading: "Sora", sans-serif;
+  --register-body: "Space Grotesk", sans-serif;
+  --register-bg: #0a0e27;
+  --register-bg-2: #1a1f3a;
+  --register-white: #ffffff;
+  --register-text: #f8fafc;
+  --register-muted: #cbd5e1;
+  --register-border: rgba(255, 255, 255, 0.18);
+  --register-glass: rgba(255, 255, 255, 0.92);
+  --register-glass-strong: rgba(255, 255, 255, 0.96);
+  --register-patient-a: #0f766e;
+  --register-patient-b: #0891b2;
+  --register-doctor-a: #2563eb;
+  --register-doctor-b: #9333ea;
+  --register-error: #b91c1c;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+.page.auth.register-theme-page,
+body {
+  margin: 0;
+  font-family: var(--register-body);
+}
+
+.page.auth.register-theme-page a,
+.page.auth.register-theme-page button,
+.page.auth.register-theme-page input,
+.page.auth.register-theme-page select,
+.page.auth.register-theme-page textarea {
+  font: inherit;
+}
+
+.page.auth.register-theme-page a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.page.auth.register-theme-page button {
+  cursor: pointer;
+}
+
+.page {
+  min-height: 100vh;
+}
+
+.page.auth.register-theme-page {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  padding: 84px 16px 24px;
+  overflow: hidden;
+  background: var(--register-bg);
+  color: var(--register-white);
+  color-scheme: dark;
+  font-family: var(--register-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.register-theme-bg,
+.register-theme-mesh,
+.register-theme-orb {
+  position: absolute;
+  pointer-events: none;
+}
+
+.register-theme-bg {
+  inset: 0;
+  z-index: -4;
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(135deg, #0a0e27 0%, #141b3b 52%, #0d1530 100%);
+  background-size: 32px 32px, 32px 32px, 100% 100%;
+  background-position: 0 0, 0 0, 0 0;
+}
+
+.register-theme-mesh {
+  inset: 0;
+  z-index: -3;
+  opacity: 0;
+  background: none;
+  animation: none;
+}
+
+.register-theme-orb {
+  z-index: -2;
+  width: 22rem;
+  height: 22rem;
+  border-radius: 50%;
+  opacity: 0;
+  filter: blur(56px);
+  animation: none;
+}
+
+.register-theme-orb-top {
+  top: -7rem;
+  right: -5rem;
+}
+
+.register-theme-orb-bottom {
+  bottom: -8rem;
+  left: -6rem;
+  animation-delay: 1.3s;
+}
+
+.register-theme-orb.patient {
+  background: #22d3ee;
+}
+
+.register-theme-orb.doctor {
+  background: #60a5fa;
+}
+
+.page.auth.register-theme-page .navbar {
+  position: absolute;
+  top: 26px;
+  left: 32px;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.page.auth.register-theme-page .navbar a {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 14px;
+}
+
+.page.auth.register-theme-page .logo-badge {
+  position: relative;
+  width: 54px;
+  height: 54px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #2563eb, #14b8a6);
+  color: var(--register-white);
+  box-shadow: 0 18px 32px rgba(37, 99, 235, 0.3);
+}
+
+.page.auth.register-theme-page .logo-badge svg {
+  width: 26px;
+  height: 26px;
+}
+
+.page.auth.register-theme-page .logo-title {
+  font-family: var(--register-heading);
+  font-size: 24px;
+  letter-spacing: -0.04em;
+  color: var(--register-white) !important;
+  -webkit-text-fill-color: var(--register-white) !important;
+}
+
+.page.auth.register-theme-page .logo-subtitle {
+  color: rgba(255, 255, 255, 0.68) !important;
+  -webkit-text-fill-color: rgba(255, 255, 255, 0.68) !important;
+}
+
+.page.auth.register-theme-page .theme-toggle {
+  position: fixed;
+  top: 28px;
+  right: 28px;
+  z-index: 5;
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 15px;
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--register-white);
+  backdrop-filter: blur(18px);
+  box-shadow: 0 16px 30px rgba(0, 0, 0, 0.18);
+  transition: transform 0.25s ease, background 0.25s ease;
+}
+
+.page.auth.register-theme-page .theme-toggle:hover {
+  transform: translateY(-2px) scale(1.04);
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.page.auth.register-theme-page .theme-toggle svg {
+  width: 20px;
+  height: 20px;
+}
+
+.register-theme-shell {
+  position: relative;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  z-index: 2;
+  transform: translateY(-18px);
+}
+
+.card.register-theme-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 30px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.05);
+  box-shadow:
+    0 32px 80px rgba(0, 0, 0, 0.34),
+    0 0 0 1px rgba(255, 255, 255, 0.06);
+}
+
+.register-theme-card.register-card {
+  width: min(780px, 100%);
+  max-width: 92vw;
+  padding: 0;
+}
+
+.doctor-register-card.register-theme-card {
+  width: min(920px, 100%);
+  max-width: 92vw;
+  padding: 0;
+}
+
+.register-theme-surface {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: linear-gradient(135deg, rgba(12, 18, 42, 0.95), rgba(19, 27, 58, 0.92), rgba(14, 22, 45, 0.95));
+  backdrop-filter: blur(26px);
+}
+
+.register-theme-card::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(135deg, rgba(96, 165, 250, 0.35), rgba(255, 255, 255, 0.08), rgba(45, 212, 191, 0.28));
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  opacity: 0.85;
+  z-index: 2;
+}
+
+.register-theme-card::after {
+  content: "";
+  position: absolute;
+  inset: auto 8% -18% 8%;
+  height: 120px;
+  background: radial-gradient(circle, rgba(59, 130, 246, 0.18) 0%, rgba(45, 212, 191, 0.08) 38%, transparent 72%);
+  filter: blur(28px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.register-theme-card--patient .register-theme-surface {
+  background: linear-gradient(135deg, rgba(10, 20, 40, 0.95), rgba(10, 47, 56, 0.9), rgba(10, 20, 40, 0.95));
+}
+
+.register-theme-card--doctor .register-theme-surface {
+  background: linear-gradient(135deg, rgba(10, 18, 44, 0.95), rgba(24, 28, 68, 0.9), rgba(10, 18, 44, 0.95));
+}
+
+.register-theme-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+.register-theme-head {
+  padding: 24px 28px 0;
+  text-align: center;
+  animation: registerFadeUp 0.5s ease-out both;
+}
+
+.register-theme-badge {
+  width: 72px;
+  height: 72px;
+  margin: 0 auto 14px;
+  display: grid;
+  place-items: center;
+  border-radius: 22px;
+  color: var(--register-white);
+  box-shadow: 0 20px 42px rgba(0, 0, 0, 0.18);
+  animation: registerBadgeIn 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.register-theme-badge.patient {
+  background: linear-gradient(135deg, var(--register-patient-a), var(--register-patient-b));
+}
+
+.register-theme-badge.doctor {
+  background: linear-gradient(135deg, var(--register-doctor-a), var(--register-doctor-b));
+}
+
+.register-theme-badge svg {
+  width: 32px;
+  height: 32px;
+}
+
+.register-theme-kicker {
+  display: inline-block;
+  margin-bottom: 8px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #bfdbfe !important;
+  -webkit-text-fill-color: #bfdbfe !important;
+  font-family: var(--register-heading);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.page.auth.register-theme-page .auth-card h1,
+.page.auth.register-theme-page .doctor-register-card h1 {
+  margin: 0;
+  font-family: var(--register-heading) !important;
+  font-weight: 700;
+  font-style: normal;
+  font-size: clamp(28px, 3vw, 38px);
+  line-height: 1.08;
+  letter-spacing: -0.05em;
+  color: var(--register-text) !important;
+  -webkit-text-fill-color: var(--register-text) !important;
+}
+
+.page.auth.register-theme-page .auth-card p,
+.page.auth.register-theme-page .doctor-register-card p {
+  margin: 10px auto 0;
+  max-width: 560px;
+  font-family: var(--register-body);
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--register-muted) !important;
+  -webkit-text-fill-color: var(--register-muted) !important;
+}
+
+.register-theme-form {
+  padding: 18px 28px 24px;
+}
+
+.page.auth.register-theme-page label {
+  display: block;
+  margin: 0 0 7px;
+  color: #dbeafe !important;
+  -webkit-text-fill-color: #dbeafe !important;
+  font-family: var(--register-heading);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.label-with-icon {
+  display: grid !important;
+  grid-template-columns: 16px auto;
+  align-items: center;
+  column-gap: 8px;
+  justify-content: start;
+  line-height: 1.1;
+}
+
+.label-icon {
+  width: 16px;
+  height: 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #93c5fd;
+  flex: 0 0 16px;
+  transform: none;
+  align-self: center;
+}
+
+.label-icon svg {
+  width: 16px;
+  height: 16px;
+  display: block;
+}
+
+.page.auth.register-theme-page .label-with-icon .label-icon + * {
+  display: block;
+  transform: translateY(0.5px);
+}
+
+.label-text {
+  display: inline-flex;
+  align-items: center;
+}
+
+.required-star {
+  color: #ef4444 !important;
+  -webkit-text-fill-color: #ef4444 !important;
+  font-weight: 700;
+  margin-left: 2px;
+}
+
+.page.auth.register-theme-page input,
+.page.auth.register-theme-page select,
+.page.auth.register-theme-page textarea {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 100%;
+  min-height: 52px;
+  padding: 0 16px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #f8fafc !important;
+  -webkit-text-fill-color: #f8fafc !important;
+  caret-color: var(--register-text);
+  font-family: var(--register-body);
+  font-weight: 500;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.22s ease, box-shadow 0.22s ease, background 0.22s ease, transform 0.22s ease;
+}
+
+.page.auth.register-theme-page select {
+  padding-right: 44px;
+  background-image:
+    linear-gradient(45deg, transparent 50%, rgba(248, 250, 252, 0.9) 50%),
+    linear-gradient(135deg, rgba(248, 250, 252, 0.9) 50%, transparent 50%);
+  background-position:
+    calc(100% - 22px) calc(50% - 2px),
+    calc(100% - 16px) calc(50% - 2px);
+  background-size: 6px 6px, 6px 6px;
+  background-repeat: no-repeat;
+}
+
+.page.auth.register-theme-page textarea {
+  min-height: 108px;
+  padding: 14px 16px;
+  resize: vertical;
+}
+
+.page.auth.register-theme-page input::placeholder,
+.page.auth.register-theme-page textarea::placeholder {
+  color: #94a3b8;
+  -webkit-text-fill-color: #94a3b8;
+}
+
+.page.auth.register-theme-page input:focus,
+.page.auth.register-theme-page select:focus,
+.page.auth.register-theme-page textarea:focus {
+  transform: translateY(-1px);
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.page.auth.register-theme-page input:disabled,
+.page.auth.register-theme-page select:disabled,
+.page.auth.register-theme-page textarea:disabled {
+  opacity: 1;
+  background: rgba(255, 255, 255, 0.08);
+  color: #f8fafc !important;
+  -webkit-text-fill-color: #f8fafc !important;
+}
+
+.patient-register-page input:focus,
+.patient-register-page select:focus,
+.patient-register-page textarea:focus {
+  border-color: rgba(15, 118, 110, 0.42);
+  box-shadow: 0 0 0 4px rgba(20, 184, 166, 0.14);
+}
+
+.doctor-register-page input:focus,
+.doctor-register-page select:focus,
+.doctor-register-page textarea:focus {
+  border-color: rgba(37, 99, 235, 0.42);
+  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.14);
+}
+
+.page.auth.register-theme-page input:-webkit-autofill,
+.page.auth.register-theme-page input:-webkit-autofill:hover,
+.page.auth.register-theme-page input:-webkit-autofill:focus {
+  -webkit-text-fill-color: #f8fafc !important;
+  box-shadow: 0 0 0 1000px rgba(255, 255, 255, 0.08) inset;
+  transition: background-color 9999s ease-in-out 0s;
+}
+
+.page.auth.register-theme-page select option {
+  color: #0f172a;
+  background: #ffffff;
+}
+
+.page.auth.register-theme-page .form-error {
+  margin: 18px 34px 0;
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 1px solid rgba(239, 68, 68, 0.18);
+  background: rgba(239, 68, 68, 0.12);
+  color: var(--register-error);
+  font-size: 14px;
+  animation: registerShake 0.45s ease-in-out;
+}
+
+.page.auth.register-theme-page .btn {
+  position: relative;
+  overflow: hidden;
+  border: none;
+  border-radius: 18px;
+  font-family: var(--register-heading);
+  font-weight: 600;
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+.page.auth.register-theme-page .btn:hover {
+  transform: translateY(-2px) scale(1.01);
+}
+
+.page.auth.register-theme-page .btn.primary {
+  width: 100%;
+  min-height: 54px;
+  margin-top: 4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  color: var(--register-white);
+  -webkit-text-fill-color: var(--register-white);
+  font-size: 15px;
+}
+
+.page.auth.register-theme-page .btn.primary > * {
+  position: relative;
+  z-index: 1;
+}
+
+.page.auth.register-theme-page .patient-register-btn {
+  background: linear-gradient(90deg, var(--register-patient-a), var(--register-patient-b));
+  box-shadow: 0 22px 40px rgba(13, 148, 136, 0.24) !important;
+}
+
+.page.auth.register-theme-page .dr-submit {
+  background: linear-gradient(90deg, var(--register-doctor-a), var(--register-doctor-b));
+  box-shadow: 0 22px 40px rgba(37, 99, 235, 0.24) !important;
+}
+
+.page.auth.register-theme-page .btn-icon {
+  position: relative;
+  z-index: 1;
+  width: 20px;
+  height: 20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.page.auth.register-theme-page .btn-icon svg {
+  width: 20px;
+  height: 20px;
+}
+
+.register-theme-btn-shine {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transform: translateX(-200%);
+  animation: registerShine 2.8s linear infinite;
+}
+
+.page.auth.register-theme-page .loading-spinner {
+  position: relative;
+  z-index: 1;
+  border: 3px solid rgba(255, 255, 255, 0.26);
+  border-top-color: #ffffff;
+  border-radius: 50%;
+  animation: registerSpin 1s linear infinite;
+}
+
+.page.auth.register-theme-page .form-row.center {
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  padding: 0 28px 24px;
+  margin-top: 0;
+  color: var(--register-muted) !important;
+  -webkit-text-fill-color: var(--register-muted) !important;
+  font-family: var(--register-body);
+  font-size: 14px;
+}
+
+.page.auth.register-theme-page .form-row.center a {
+  font-family: var(--register-heading);
+  font-weight: 700;
+}
+
+.patient-register-page .form-row.center a {
+  color: var(--register-patient-a) !important;
+  -webkit-text-fill-color: var(--register-patient-a) !important;
+}
+
+.doctor-register-page .form-row.center a {
+  color: var(--register-doctor-a) !important;
+  -webkit-text-fill-color: var(--register-doctor-a) !important;
+}
+
+.doctor-register-page {
+  width: 100%;
+}
+
+.doctor-register-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px 28px;
+}
+
+.patient-register-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 20px;
+  align-items: start;
+}
+
+.patient-field {
+  min-width: 0;
+}
+
+.patient-field-address {
+  align-self: stretch;
+}
+
+.patient-field-address-large {
+  grid-row: span 2;
+  display: flex;
+  flex-direction: column;
+}
+
+.patient-field-address-large textarea {
+  flex: 1;
+  min-height: 258px;
+}
+
+.patient-password-stack {
+  display: grid;
+  gap: 14px;
+  align-self: start;
+}
+
+.patient-register-form .patient-register-btn {
+  grid-column: 1 / -1;
+  width: min(360px, 100%);
+  justify-self: center;
+}
+
+.doctor-register-form .dr-col {
+  display: grid;
+  gap: 18px;
+}
+
+.doctor-register-form .dr-field {
+  min-width: 0;
+}
+
+.doctor-register-form .dr-field label {
+  margin-bottom: 10px;
+}
+
+.doctor-register-form .dr-submit {
+  grid-column: 1 / -1;
+  width: min(420px, 100%);
+  justify-self: center;
+  margin-top: 6px;
+}
+
+html[data-theme="light"] .page.auth.register-theme-page,
+html[data-theme="dark"] .page.auth.register-theme-page {
+  color-scheme: dark;
+}
+
+html[data-theme="light"] .page.auth.register-theme-page input,
+html[data-theme="light"] .page.auth.register-theme-page select,
+html[data-theme="light"] .page.auth.register-theme-page textarea,
+html[data-theme="dark"] .page.auth.register-theme-page input,
+html[data-theme="dark"] .page.auth.register-theme-page select,
+html[data-theme="dark"] .page.auth.register-theme-page textarea {
+  background: rgba(255, 255, 255, 0.08) !important;
+  color: #f8fafc !important;
+  -webkit-text-fill-color: #f8fafc !important;
+  border-color: rgba(255, 255, 255, 0.14) !important;
+}
+
+html[data-theme="light"] .patient-register-page input:focus,
+html[data-theme="light"] .patient-register-page select:focus,
+html[data-theme="light"] .patient-register-page textarea:focus,
+html[data-theme="dark"] .patient-register-page input:focus,
+html[data-theme="dark"] .patient-register-page select:focus,
+html[data-theme="dark"] .patient-register-page textarea:focus {
+  background: rgba(255, 255, 255, 0.12) !important;
+  border-color: rgba(15, 118, 110, 0.42) !important;
+}
+
+html[data-theme="light"] .doctor-register-page input:focus,
+html[data-theme="light"] .doctor-register-page select:focus,
+html[data-theme="light"] .doctor-register-page textarea:focus,
+html[data-theme="dark"] .doctor-register-page input:focus,
+html[data-theme="dark"] .doctor-register-page select:focus,
+html[data-theme="dark"] .doctor-register-page textarea:focus {
+  background: rgba(255, 255, 255, 0.12) !important;
+  border-color: rgba(37, 99, 235, 0.42) !important;
+}
+
+@keyframes registerMesh {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(2%, -2%, 0);
+  }
+}
+
+@keyframes registerPulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.16;
+  }
+  50% {
+    transform: scale(1.14);
+    opacity: 0.24;
+  }
+}
+
+@keyframes registerFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes registerBadgeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.85) translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes registerShake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-4px);
+  }
+  75% {
+    transform: translateX(4px);
+  }
+}
+
+@keyframes registerShine {
+  from {
+    transform: translateX(-200%);
+  }
+  to {
+    transform: translateX(200%);
+  }
+}
+
+@keyframes registerSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 900px) {
+  .patient-register-form,
+  .doctor-register-form {
+    grid-template-columns: 1fr;
+  }
+
+  .patient-field-address-large textarea {
+    min-height: 108px;
+  }
+
+  .patient-field-address-large {
+    grid-row: auto;
+  }
+
+  .doctor-register-form .dr-submit {
+    grid-column: auto;
+  }
+
+  .patient-register-form .patient-register-btn,
+  .doctor-register-form .dr-submit {
+    width: 100%;
+  }
+}
+
+@media (max-width: 720px) {
+  .page.auth.register-theme-page {
+    padding-top: 96px;
+  }
+
+  .page.auth.register-theme-page .navbar {
+    left: 18px;
+    top: 20px;
+  }
+
+  .page.auth.register-theme-page .theme-toggle {
+    top: 20px;
+    right: 18px;
+  }
+
+  .register-theme-head,
+  .register-theme-form,
+  .form-row.center {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  .register-theme-shell {
+    transform: translateY(-8px);
+  }
+
+  .register-theme-head {
+    padding-top: 22px;
+  }
+
+  .form-error {
+    margin-left: 20px;
+    margin-right: 20px;
+  }
+
+  .auth-card h1,
+  .doctor-register-card h1 {
+    font-size: 28px;
+  }
+
+  .auth-card p,
+  .doctor-register-card p {
+    font-size: 14px;
+  }
+}

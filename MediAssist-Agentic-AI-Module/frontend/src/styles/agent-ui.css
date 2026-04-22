@@ -1,0 +1,311 @@
+@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Manrope:wght@400;500;600;700&display=swap");
+
+.agent-layout-shell {
+  background:
+    radial-gradient(circle at top right, rgba(18, 91, 175, 0.18), transparent 32%),
+    radial-gradient(circle at top left, rgba(26, 173, 138, 0.14), transparent 24%),
+    #07111f;
+}
+
+.agent-shell {
+  flex: 1;
+  margin-left: var(--doctor-sidebar-width, 300px);
+  min-height: 100vh;
+  padding: 28px 22px 40px;
+  color: #e7eef7;
+  font-family: "Manrope", sans-serif;
+}
+
+.patient-dashboard .agent-shell {
+  margin-left: 300px;
+}
+
+.agent-hero,
+.agent-panel {
+  border: 1px solid rgba(165, 208, 255, 0.14);
+  background: linear-gradient(180deg, rgba(7, 16, 30, 0.96), rgba(10, 24, 44, 0.92));
+  box-shadow: 0 24px 60px rgba(2, 8, 19, 0.42);
+}
+
+.agent-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(260px, 0.6fr);
+  gap: 20px;
+  padding: 24px;
+  border-radius: 28px;
+  margin-bottom: 22px;
+}
+
+.agent-kicker,
+.agent-panel-label {
+  display: inline-flex;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(91, 179, 255, 0.12);
+  color: #8fd0ff;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+.agent-hero h1,
+.agent-panel h2 {
+  margin: 14px 0 8px;
+  font-family: "Space Grotesk", sans-serif;
+  letter-spacing: -0.03em;
+}
+
+.agent-hero h1 {
+  font-size: clamp(2rem, 4vw, 3.4rem);
+  line-height: 1;
+}
+
+.agent-hero p,
+.agent-rich-text,
+.agent-list-item span,
+.agent-summary-card p,
+.agent-transcript-box p {
+  color: #b7c7da;
+  line-height: 1.6;
+}
+
+.agent-orb-wrap {
+  display: grid;
+  place-items: center;
+  min-height: 260px;
+}
+
+.agent-orb {
+  position: relative;
+  width: 190px;
+  height: 190px;
+  border-radius: 50%;
+  background: radial-gradient(circle at center, rgba(120, 220, 255, 0.22), rgba(27, 63, 120, 0.1) 45%, transparent 68%);
+}
+
+.agent-orb-core,
+.agent-orb-ring,
+.agent-orb-glow {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+}
+
+.agent-orb-core {
+  inset: 42px;
+  background: radial-gradient(circle at 30% 30%, #c0fbff, #36a4ff 52%, #11386b 100%);
+  box-shadow: 0 0 40px rgba(88, 192, 255, 0.52);
+}
+
+.agent-orb-ring {
+  border: 1px solid rgba(135, 219, 255, 0.28);
+}
+
+.agent-orb-glow {
+  inset: -24px;
+  background: radial-gradient(circle, rgba(79, 195, 247, 0.16), transparent 62%);
+}
+
+.ring-one {
+  animation: orbitPulse 3.2s infinite ease-in-out;
+}
+
+.ring-two {
+  inset: 16px;
+  animation: orbitPulse 2.4s infinite ease-in-out reverse;
+}
+
+.agent-orb.listening .agent-orb-core,
+.agent-orb.patient.listening .agent-orb-core {
+  animation: orbBeat 1.25s infinite ease-in-out;
+}
+
+.agent-mobile-grid,
+.agent-results-grid {
+  display: grid;
+  gap: 20px;
+}
+
+.agent-mobile-grid {
+  grid-template-columns: minmax(0, 1.1fr) minmax(280px, 0.9fr);
+  margin-bottom: 20px;
+}
+
+.agent-mobile-grid.single-column {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.agent-results-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.agent-panel {
+  border-radius: 24px;
+  padding: 22px;
+}
+
+.agent-panel-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: flex-start;
+  margin-bottom: 18px;
+}
+
+.agent-live-chip,
+.agent-subtle-chip,
+.agent-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.agent-live-chip {
+  background: rgba(255, 255, 255, 0.06);
+  color: #b7c7da;
+}
+
+.agent-live-chip.live {
+  background: rgba(29, 199, 120, 0.18);
+  color: #8cf0b8;
+}
+
+.agent-subtle-chip,
+.agent-pill {
+  background: rgba(143, 208, 255, 0.1);
+  color: #cae8ff;
+}
+
+.agent-field {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.agent-field span,
+.agent-transcript-label,
+.agent-mini-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: #9eb4cd;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.agent-field textarea,
+.agent-field select {
+  width: 100%;
+  border: 1px solid rgba(134, 181, 223, 0.18);
+  border-radius: 18px;
+  background: rgba(7, 17, 31, 0.86);
+  color: #f4f8fd;
+  padding: 14px 16px;
+  font: inherit;
+}
+
+.agent-transcript-box,
+.agent-summary-card,
+.agent-list-item {
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(165, 208, 255, 0.1);
+}
+
+.agent-transcript-box,
+.agent-summary-card {
+  padding: 16px;
+  margin-bottom: 16px;
+}
+
+.agent-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.agent-button {
+  border: 0;
+  border-radius: 16px;
+  padding: 14px 18px;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.agent-button.primary {
+  color: #03111f;
+  background: linear-gradient(135deg, #8de7ff, #61a7ff);
+}
+
+.agent-button.ghost {
+  color: #dceafb;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.agent-button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.agent-list {
+  display: grid;
+  gap: 12px;
+}
+
+.agent-list-item {
+  padding: 14px 16px;
+}
+
+.agent-list-item strong {
+  display: block;
+  margin-bottom: 6px;
+  color: #f3f8fe;
+}
+
+.agent-chip-list {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.agent-error {
+  color: #ffb2b2;
+  margin-top: 12px;
+}
+
+@keyframes orbBeat {
+  0%, 100% { transform: scale(0.94); box-shadow: 0 0 40px rgba(88, 192, 255, 0.52); }
+  50% { transform: scale(1.04); box-shadow: 0 0 60px rgba(97, 167, 255, 0.74); }
+}
+
+@keyframes orbitPulse {
+  0%, 100% { transform: scale(0.96); opacity: 0.6; }
+  50% { transform: scale(1.06); opacity: 1; }
+}
+
+@media (max-width: 900px) {
+  .agent-shell,
+  .patient-dashboard .agent-shell {
+    margin-left: 0;
+    padding: 18px 14px 110px;
+  }
+
+  .agent-hero,
+  .agent-mobile-grid,
+  .agent-results-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .agent-orb-wrap {
+    min-height: 180px;
+  }
+
+  .agent-orb {
+    width: 148px;
+    height: 148px;
+  }
+}

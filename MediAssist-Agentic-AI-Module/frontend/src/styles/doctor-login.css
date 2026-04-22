@@ -1,0 +1,20 @@
+@import "./login.css";
+
+.portal-badge.doctor {
+  background: linear-gradient(135deg, var(--doctor-a), var(--doctor-b));
+  box-shadow: 0 18px 34px rgba(70, 87, 255, 0.22);
+}
+
+.doctor-portal-card .portal-link,
+.doctor-portal-card .portal-footer-text a {
+  color: #4a71ff;
+}
+
+.doctor-portal-card .portal-submit.doctor {
+  background: linear-gradient(90deg, var(--doctor-a), var(--doctor-b));
+  box-shadow: 0 14px 28px rgba(70, 87, 255, 0.2);
+}
+
+.doctor-portal-card .portal-check input {
+  accent-color: #4a71ff;
+}

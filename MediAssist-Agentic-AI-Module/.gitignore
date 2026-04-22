@@ -1,0 +1,99 @@
+# Spring Boot / Maven
+target/
+*.log
+logs/
+.mvn/wrapper/maven-wrapper.jar
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+
+# Maven Wrapper (keep wrapper scripts if you want portability)
+!mvnw
+!mvnw.cmd
+
+# IDE Files
+
+# IntelliJ
+.idea/
+*.iml
+*.ipr
+*.iws
+
+# VS Code
+.vscode/
+!.vscode/settings.json
+!.vscode/launch.json
+!.vscode/tasks.json
+
+# STS / Eclipse
+.apt_generated/
+.classpath
+.factorypath
+.project
+.settings/
+.springBeans
+.sts4-cache/
+
+# NetBeans
+/nbproject/private/
+/nbbuild/
+/dist/
+/nbdist/
+/.nb-gradle/
+build/
+
+# OS Files
+.DS_Store
+Thumbs.db
+
+# Environment Files
+.env
+.env.*
+!.env.example
+
+# Node / Frontend (Future Use)
+node_modules/
+.next/
+out/
+build/
+
+# Frontend specific
+frontend/node_modules/
+frontend/dist/
+frontend/build/
+frontend/.vite/
+frontend/.cache/
+frontend/.parcel-cache/
+frontend/.eslintcache
+frontend/coverage/
+frontend/.env
+frontend/.env.*
+
+
+# Misc
+*.swp
+*.swo
+*~
+TODO.md
+TODO.md
+
+# Accidental local artifacts
+/python
+/curl
+/backend/piper.zip
+
+# Host-local Piper model downloads
+/backend/piper/*/*.onnx
+/backend/piper/*/*.onnx.json
+
+# Repo-specific files to keep local
+/SHARED_PIPER_SETUP.md
+/backend/piper/setup_models.sh
+/backend/piper/setup.sh
+/backend/piper/requirements.txt

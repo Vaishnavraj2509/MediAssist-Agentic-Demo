@@ -1,0 +1,559 @@
+.patient-appointments-shell {
+  flex: 1;
+  min-width: 0;
+  padding: 28px;
+  display: grid;
+  gap: 22px;
+}
+
+.patient-appointments-page .btn {
+  border-radius: 8px;
+  padding: 0 16px;
+  min-height: 44px;
+  font-size: 13px;
+  font-weight: 600;
+  width: auto;
+  box-shadow: none;
+}
+
+.patient-appointments-page .btn-sm {
+  padding: 0 14px;
+  min-height: 40px;
+  font-size: 12px;
+}
+
+.patient-appointments-page .btn-primary {
+  box-shadow: 0 6px 18px rgba(30, 136, 229, 0.18);
+}
+
+.patient-appointments-hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 16px 24px;
+  background:
+    radial-gradient(circle at top right, rgba(30, 136, 229, 0.18), transparent 32%),
+    linear-gradient(135deg, rgba(13, 45, 107, 0.04), rgba(30, 136, 229, 0.08));
+}
+
+.patient-appointments-kicker,
+.patient-section-kicker {
+  display: inline-flex;
+  margin-bottom: 4px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--blue-600);
+}
+
+.patient-appointments-hero h1,
+.patient-section-head h2 {
+  margin: 0;
+  color: var(--gray-900);
+}
+
+.patient-appointments-hero p {
+  margin: 6px 0 0;
+  max-width: 640px;
+  color: var(--gray-600);
+}
+
+.patient-appointments-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.patient-appointments-action-btn {
+  min-width: 0;
+}
+
+.patient-appointments-icon-btn {
+  width: 40px;
+  min-width: 40px;
+  padding: 0;
+}
+
+.patient-appointments-icon-btn svg {
+  width: 16px;
+  height: 16px;
+}
+
+.patient-cancel-btn {
+  color: var(--red);
+  border-color: rgba(239, 68, 68, 0.35);
+}
+
+.patient-cancel-btn:hover {
+  background: rgba(239, 68, 68, 0.08);
+}
+
+.patient-appointments-grid {
+  display: grid;
+  grid-template-columns: minmax(300px, 380px) minmax(0, 1fr);
+  gap: 22px;
+}
+
+.patient-section-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.patient-booking-form {
+  display: grid;
+  gap: 16px;
+}
+
+.patient-field {
+  display: grid;
+  gap: 8px;
+  color: var(--gray-700);
+  font-weight: 500;
+}
+
+.patient-field select,
+.patient-field textarea {
+  width: 100%;
+  border: 1px solid var(--gray-200);
+  border-radius: 14px;
+  padding: 13px 14px;
+  background: #fff;
+  color: var(--gray-800);
+  font: inherit;
+}
+
+.patient-field textarea {
+  resize: vertical;
+  min-height: 112px;
+}
+
+.patient-doctor-preview,
+.patient-appointments-banner {
+  border-radius: 14px;
+  padding: 14px 16px;
+}
+
+.patient-doctor-preview {
+  display: grid;
+  gap: 4px;
+  background: var(--blue-50);
+  color: var(--blue-800);
+}
+
+.patient-appointments-banner.success {
+  background: #ecfdf3;
+  color: #166534;
+  border: 1px solid #bbf7d0;
+}
+
+.patient-appointments-banner.error {
+  background: #fef2f2;
+  color: #b91c1c;
+  border: 1px solid #fecaca;
+}
+
+.patient-appointment-list {
+  display: grid;
+  gap: 14px;
+}
+
+.patient-appointment-card {
+  border: 1px solid var(--gray-200);
+  border-radius: 18px;
+  padding: 18px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.98), rgba(248,250,252,0.98));
+}
+
+.patient-appointment-card.active {
+  border-color: rgba(30, 136, 229, 0.22);
+  box-shadow: 0 12px 26px rgba(13, 56, 128, 0.08);
+}
+
+.patient-appointment-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.patient-appointment-top h3 {
+  margin: 0;
+  color: var(--gray-900);
+}
+
+.patient-appointment-top p,
+.patient-appointment-cause {
+  margin: 6px 0 0;
+  color: var(--gray-600);
+}
+
+.patient-appointment-meta {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.patient-appointment-meta div {
+  padding: 12px 13px;
+  border-radius: 14px;
+  background: var(--gray-50);
+}
+
+.patient-appointment-meta span {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--gray-500);
+  font-size: 12px;
+}
+
+.patient-appointment-meta strong {
+  color: var(--gray-800);
+}
+
+.patient-appointment-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 16px;
+}
+
+.patient-history-table-wrap {
+  overflow-x: auto;
+}
+
+.patient-history-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.patient-history-table th,
+.patient-history-table td {
+  padding: 14px 12px;
+  border-bottom: 1px solid var(--gray-200);
+  text-align: left;
+  vertical-align: middle;
+  word-break: break-word;
+}
+
+.patient-history-table th {
+  color: var(--gray-500);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.patient-prescription-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.4);
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  z-index: 60;
+}
+
+.patient-prescription-modal {
+  width: min(680px, 100%);
+  max-height: min(80vh, 760px);
+  overflow: auto;
+}
+
+.patient-cancel-confirm-modal {
+  width: min(520px, 100%);
+  padding: 28px;
+  display: grid;
+  gap: 18px;
+}
+
+.patient-cancel-confirm-icon {
+  width: 58px;
+  height: 58px;
+  display: grid;
+  place-items: center;
+  border-radius: 18px;
+  background: linear-gradient(135deg, rgba(239, 68, 68, 0.14), rgba(245, 158, 11, 0.18));
+  color: #dc2626;
+}
+
+.patient-cancel-confirm-icon svg {
+  width: 28px;
+  height: 28px;
+}
+
+.patient-cancel-confirm-copy h2 {
+  margin: 4px 0 8px;
+  color: var(--gray-900);
+}
+
+.patient-cancel-confirm-copy p {
+  margin: 0;
+  color: var(--gray-600);
+  line-height: 1.6;
+}
+
+.patient-cancel-confirm-details {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.patient-cancel-confirm-details div {
+  border: 1px solid var(--gray-200);
+  border-radius: 14px;
+  padding: 14px 16px;
+  background: rgba(248, 250, 252, 0.9);
+}
+
+.patient-cancel-confirm-details span {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--gray-500);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.patient-cancel-confirm-details strong {
+  color: var(--gray-800);
+}
+
+.patient-cancel-confirm-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.patient-cancel-confirm-danger {
+  background: linear-gradient(135deg, #dc2626, #f97316);
+  box-shadow: 0 10px 24px rgba(220, 38, 38, 0.22);
+}
+
+.patient-prescription-meta {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.patient-prescription-meta div,
+.patient-prescription-block {
+  border: 1px solid var(--gray-200);
+  border-radius: 14px;
+  padding: 14px 16px;
+  background: rgba(248, 250, 252, 0.82);
+}
+
+.patient-prescription-meta span,
+.patient-prescription-block span {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--gray-500);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.patient-prescription-block {
+  margin-top: 12px;
+}
+
+.patient-prescription-block p {
+  margin: 0;
+  color: var(--gray-800);
+  line-height: 1.6;
+}
+
+.patient-empty-state {
+  padding: 28px 14px;
+  border: 1px dashed var(--gray-300);
+  border-radius: 16px;
+  text-align: center;
+  color: var(--gray-500);
+}
+
+html[data-theme="dark"] .patient-appointments-hero,
+html[data-theme="dark"] .patient-appointment-card,
+html[data-theme="dark"] .patient-field select,
+html[data-theme="dark"] .patient-field textarea,
+html[data-theme="dark"] .patient-appointment-meta div {
+  background: #121b33;
+}
+
+html[data-theme="dark"] .patient-doctor-preview {
+  background: rgba(30, 136, 229, 0.14);
+  color: #cfe5ff;
+}
+
+html[data-theme="dark"] .patient-field select,
+html[data-theme="dark"] .patient-field textarea,
+html[data-theme="dark"] .patient-appointment-card,
+html[data-theme="dark"] .patient-empty-state,
+html[data-theme="dark"] .patient-history-table th,
+html[data-theme="dark"] .patient-history-table td,
+html[data-theme="dark"] .patient-prescription-meta div,
+html[data-theme="dark"] .patient-prescription-block {
+  border-color: rgba(148, 163, 184, 0.22);
+}
+
+html[data-theme="dark"] .patient-prescription-meta div,
+html[data-theme="dark"] .patient-prescription-block {
+  background: #121b33;
+}
+
+html[data-theme="dark"] .patient-cancel-confirm-copy h2,
+html[data-theme="dark"] .patient-cancel-confirm-details strong {
+  color: #e5ecf8;
+}
+
+html[data-theme="dark"] .patient-cancel-confirm-copy p,
+html[data-theme="dark"] .patient-cancel-confirm-details span {
+  color: #9fb0cf;
+}
+
+html[data-theme="dark"] .patient-cancel-confirm-details div {
+  background: #121b33;
+  border-color: rgba(148, 163, 184, 0.22);
+}
+
+@media (max-width: 1100px) {
+  .patient-appointments-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 900px) {
+  .patient-appointments-shell {
+    padding: 20px 16px 28px;
+  }
+
+  .patient-appointments-hero {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 14px 18px;
+  }
+
+  .patient-appointments-actions {
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+  .patient-section-head {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 640px) {
+  .patient-appointment-meta {
+    grid-template-columns: 1fr;
+  }
+
+  .patient-history-table-wrap {
+    overflow: visible;
+  }
+
+  .patient-history-table,
+  .patient-history-table thead,
+  .patient-history-table tbody,
+  .patient-history-table tr,
+  .patient-history-table th,
+  .patient-history-table td {
+    display: block;
+    width: 100%;
+  }
+
+  .patient-history-table thead {
+    display: none;
+  }
+
+  .patient-history-table tbody {
+    display: grid;
+    gap: 14px;
+  }
+
+  .patient-history-table tr {
+    border: 1px solid var(--gray-200);
+    border-radius: 16px;
+    padding: 12px 14px;
+    background: linear-gradient(180deg, rgba(255,255,255,0.98), rgba(248,250,252,0.98));
+    box-shadow: 0 10px 22px rgba(15, 23, 42, 0.05);
+  }
+
+  .patient-history-table td {
+    display: grid;
+    grid-template-columns: minmax(96px, 0.9fr) minmax(0, 1.2fr);
+    gap: 10px;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--gray-200);
+  }
+
+  .patient-history-table td:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  .patient-history-table td::before {
+    content: attr(data-label);
+    color: var(--gray-500);
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  .patient-history-table td[data-label="Action"] {
+    grid-template-columns: 1fr;
+    justify-items: start;
+  }
+
+  .patient-history-table td[data-label="Action"]::before {
+    margin-bottom: 4px;
+  }
+
+  .patient-cancel-confirm-modal,
+  .patient-prescription-modal {
+    width: 100%;
+    padding: 22px 18px;
+  }
+
+  .patient-prescription-meta {
+    grid-template-columns: 1fr;
+  }
+
+  .patient-cancel-confirm-details,
+  .patient-cancel-confirm-actions {
+    grid-template-columns: 1fr;
+  }
+
+  .patient-cancel-confirm-modal {
+    gap: 16px;
+  }
+}
+
+@media (max-width: 420px) {
+  .patient-appointments-shell {
+    padding: 16px 12px 24px;
+  }
+
+  .patient-appointments-hero {
+    padding: 14px 14px;
+  }
+
+  .patient-history-table tr {
+    padding: 12px;
+  }
+
+  .patient-history-table td {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+}
